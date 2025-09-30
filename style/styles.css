@@ -1,0 +1,550 @@
+/* Reset e configurações básicas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Cores da clínica */
+    --azul-claro: #61C2CD;
+    --cinza: #848688;
+    --laranja: #F18536;
+    --laranja-claro: #FDC3CC;
+    --azul-escuro: #2C207A;
+    
+    /* Cores adicionais */
+    --branco: #ffffff;
+    --preto: #000000;
+    --sombra: rgba(0, 0, 0, 0.1);
+    --sombra-forte: rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, var(--azul-claro) 0%, var(--laranja-claro) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 500px;
+    width: 100%;
+    background: var(--branco);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px var(--sombra-forte);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-claro) 100%);
+    color: var(--branco);
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px var(--sombra-forte);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+/* Game Area */
+.game-area {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Roulette Container */
+.roulette-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto 40px;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px var(--sombra);
+    background: var(--branco);
+    border: 8px solid var(--azul-escuro);
+}
+
+.roulette {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    transition: transform 4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.roulette-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: var(--azul-escuro);
+    border-radius: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.roulette-pointer {
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 25px solid var(--branco);
+    transform: translateY(-8px);
+    filter: drop-shadow(0 2px 4px var(--sombra));
+}
+
+.roulette-slice {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    transform-origin: 100% 100%;
+    transform: rotate(var(--rotation)) skewY(-36deg);
+    background: var(--slice-color);
+    border: 2px solid var(--branco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.roulette-slice:nth-child(2) { transform: rotate(0deg) skewY(-36deg); }
+.roulette-slice:nth-child(3) { transform: rotate(72deg) skewY(-36deg); }
+.roulette-slice:nth-child(4) { transform: rotate(144deg) skewY(-36deg); }
+.roulette-slice:nth-child(5) { transform: rotate(216deg) skewY(-36deg); }
+.roulette-slice:nth-child(6) { transform: rotate(288deg) skewY(-36deg); }
+
+.percent-text {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--branco);
+    text-shadow: 1px 1px 2px var(--sombra-forte);
+    transform: skewY(36deg);
+    z-index: 5;
+}
+
+/* Game Controls */
+.game-controls {
+    margin-bottom: 30px;
+}
+
+.spin-button, .play-again-button {
+    background: linear-gradient(135deg, var(--laranja) 0%, var(--laranja-claro) 100%);
+    color: var(--branco);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px var(--sombra);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.spin-button:hover, .play-again-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--sombra-forte);
+}
+
+.spin-button:active, .play-again-button:active {
+    transform: translateY(0);
+}
+
+.spin-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Result Area */
+.result-area {
+    animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.celebration {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.congratulations {
+    font-size: 2rem;
+    color: var(--azul-escuro);
+    margin-bottom: 15px;
+    animation: bounce 1s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+.discount-message {
+    font-size: 1.2rem;
+    color: var(--cinza);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Coupon */
+.coupon {
+    background: linear-gradient(135deg, var(--branco) 0%, #f8f9fa 100%);
+    border: 3px dashed var(--azul-claro);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    position: relative;
+    box-shadow: 0 10px 30px var(--sombra);
+}
+
+.coupon::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg, var(--azul-claro), var(--laranja), var(--azul-escuro));
+    border-radius: 15px;
+    z-index: -1;
+    animation: borderGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes borderGlow {
+    from {
+        opacity: 0.5;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.coupon-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.coupon-header h3 {
+    color: var(--azul-escuro);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.coupon-code {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    display: inline-block;
+    box-shadow: 0 5px 15px var(--sombra);
+}
+
+.coupon-body {
+    text-align: center;
+}
+
+.validation-message {
+    color: var(--cinza);
+    font-size: 1rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.disclaimer {
+    font-size: 0.8rem;
+    color: var(--cinza);
+    line-height: 1.4;
+    font-style: italic;
+}
+
+/* Share Button */
+.share-button {
+    background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-escuro) 100%);
+    color: var(--branco);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px var(--sombra);
+}
+
+.share-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--sombra-forte);
+}
+
+/* Stories Overlay */
+.stories-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--azul-escuro);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.stories-content {
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    max-height: 800px;
+    background: var(--branco);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.stories-header {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-claro) 100%);
+    color: var(--branco);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stories-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.close-stories {
+    background: none;
+    border: none;
+    color: var(--branco);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.close-stories:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.stories-result {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Confetti */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--laranja);
+    animation: confettiFall 3s linear infinite;
+}
+
+.confetti:nth-child(2n) {
+    background: var(--azul-claro);
+    width: 8px;
+    height: 8px;
+}
+
+.confetti:nth-child(3n) {
+    background: var(--laranja-claro);
+    width: 12px;
+    height: 12px;
+}
+
+.confetti:nth-child(4n) {
+    background: var(--azul-escuro);
+    width: 6px;
+    height: 6px;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        border-radius: 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .roulette-container {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .percent-text {
+        font-size: 1rem;
+        top: 15px;
+        right: 15px;
+    }
+    
+    .spin-button, .play-again-button {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+    
+    .congratulations {
+        font-size: 1.6rem;
+    }
+    
+    .discount-message {
+        font-size: 1.1rem;
+    }
+    
+    .coupon {
+        padding: 20px;
+    }
+    
+    .coupon-code {
+        font-size: 1.2rem;
+        padding: 8px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 20px 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .game-area {
+        padding: 30px 15px;
+    }
+    
+    .roulette-container {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .percent-text {
+        font-size: 0.9rem;
+        top: 12px;
+        right: 12px;
+    }
+    
+    .coupon {
+        padding: 15px;
+    }
+    
+    .coupon-code {
+        font-size: 1.1rem;
+        padding: 6px 12px;
+    }
+    
+    .disclaimer {
+        font-size: 0.7rem;
+    }
+}
+
+/* Animações de loading */
+.spinning {
+    animation: spin 4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(var(--final-rotation, 1800deg));
+    }
+}
+
+/* Estados especiais */
+.winner-highlight {
+    animation: winnerPulse 2s ease-in-out infinite;
+}
+
+@keyframes winnerPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 30px var(--sombra);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px var(--sombra-forte);
+    }
+}

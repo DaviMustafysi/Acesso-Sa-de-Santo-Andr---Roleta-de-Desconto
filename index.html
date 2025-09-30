@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roleta de Desconto - Acesso Saúde Santo André</title>
+    <link rel="stylesheet" href="style/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎯 Roleta de Desconto</h1>
+            <p class="subtitle">Acesso Saúde Santo André</p>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-area">
+            <div class="roulette-container">
+                <div class="roulette" id="roulette">
+                    <div class="roulette-center">
+                        <div class="roulette-pointer"></div>
+                    </div>
+                    <div class="roulette-slice" data-percent="5" style="--slice-color: #61C2CD; --rotation: 0deg;">
+                        <span class="percent-text">5%</span>
+                    </div>
+                    <div class="roulette-slice" data-percent="10" style="--slice-color: #848688; --rotation: 72deg;">
+                        <span class="percent-text">10%</span>
+                    </div>
+                    <div class="roulette-slice" data-percent="12" style="--slice-color: #F18536; --rotation: 144deg;">
+                        <span class="percent-text">12%</span>
+                    </div>
+                    <div class="roulette-slice" data-percent="15" style="--slice-color: #FDC3CC; --rotation: 216deg;">
+                        <span class="percent-text">15%</span>
+                    </div>
+                    <div class="roulette-slice" data-percent="20" style="--slice-color: #2C207A; --rotation: 288deg;">
+                        <span class="percent-text">20%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <button class="spin-button" id="spinButton">
+                    <span class="button-text">🎰 Girar Roleta</span>
+                </button>
+                
+            </div>
+
+            <!-- Result Area -->
+            <div class="result-area" id="resultArea" style="display: none;">
+                <div class="celebration">
+                    <div class="confetti-container" id="confettiContainer"></div>
+                    <h2 class="congratulations">🎉 Parabéns!</h2>
+                    <p class="discount-message" id="discountMessage"></p>
+                </div>
+
+                
+                <div class="coupon" id="coupon">
+                    <div class="coupon-header">
+                        <h3>Acesso Saúde Santo André</h3>
+                        <div class="coupon-code" id="couponCode"></div>
+                    </div>
+                    <div class="coupon-body">
+                        <p class="validation-message">Para validar, compartilhe com o Instagram da clínica.</p>
+                        <div class="coupon-footer">
+                            <p class="disclaimer">⚠️ Descontos não são cumulativos. Uso único até 30/10/2025, e aplicável apenas aos pacotes da clínica Acesso Saúde Santo André</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="share-button" id="shareButton">
+                    📱 Compartilhar nos Stories
+                </button>
+            </div>
+        </main>
+
+        
+        <div class="stories-overlay" id="storiesOverlay" style="display: none;">
+            <div class="stories-content">
+                <div class="stories-header">
+                    <h2>Acesso Saúde Santo André</h2>
+                    <button class="close-stories" id="closeStories">✕</button>
+                </div>
+                <div class="stories-result" id="storiesResult"></div>
+            </div>
+        </div>
+    </div>
+
+
+    
+
+    <script src="script/script.js"></script>
+</body>
+</html>
+
